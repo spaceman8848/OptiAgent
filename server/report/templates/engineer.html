@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OptiAgent 工程师测试报告</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #f5f7fa; color: #333; margin: 0; padding: 20px; }
+    .header { background: linear-gradient(135deg, #1a1a2e, #16213e); color: #fff; padding: 24px 32px; border-radius: 8px; margin-bottom: 24px; }
+    .header h1 { margin: 0; font-size: 22px; letter-spacing: 1px; }
+    .header p { margin: 6px 0 0; opacity: 0.7; font-size: 13px; }
+    .summary-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
+    .card { background: #fff; border-radius: 8px; padding: 16px 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); text-align: center; }
+    .card .value { font-size: 28px; font-weight: 700; }
+    .card .label { font-size: 12px; color: #888; margin-top: 4px; }
+    .pass-color { color: #27ae60; }
+    .fail-color { color: #e74c3c; }
+    .error-color { color: #f39c12; }
+    .total-color { color: #2980b9; }
+    table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    th { background: #1a1a2e; color: #fff; padding: 12px 16px; text-align: left; font-size: 13px; font-weight: 600; }
+    td { padding: 11px 16px; font-size: 13px; border-bottom: 1px solid #eef0f3; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #f8f9ff; }
+    .badge { display: inline-block; padding: 3px 10px; border-radius: 12px; font-size: 11px; font-weight: 700; letter-spacing: 0.5px; }
+    .badge-pass { background: #d5f5e3; color: #1e8449; }
+    .badge-fail { background: #fadbd8; color: #c0392b; }
+    .badge-error { background: #fdebd0; color: #d35400; }
+    .badge-skip { background: #e8ecef; color: #636e72; }
+    .meta { background: #fff; border-radius: 8px; padding: 16px 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); margin-bottom: 24px; }
+    .meta h2 { margin: 0 0 12px; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; color: #888; }
+    .meta-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .meta-item { font-size: 13px; }
+    .meta-item .key { color: #888; font-size: 11px; text-transform: uppercase; }
+    .footer { text-align: center; color: #aaa; font-size: 12px; margin-top: 24px; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>OptiAgent 光模块测试报告（工程师版）</h1>
+    <p>生成时间：{{ generated_at }} &nbsp;|&nbsp; 会话 ID：{{ session.session_id[:12] }}...</p>
+  </div>
+
+  <div class="meta">
+    <h2>会话信息</h2>
+    <div class="meta-grid">
+      <div class="meta-item"><div class="key">操作员</div>{{ session.operator or session.user_id }}</div>
+      <div class="meta-item"><div class="key">测试工位</div>{{ session.station_id or '未指定' }}</div>
+      <div class="meta-item"><div class="key">模块类型</div>{{ session.module_type or '未知' }}</div>
+      <div class="meta-item"><div class="key">模块 SN</div>{{ session.module_id or '未读取' }}</div>
+      <div class="meta-item"><div class="key">开始时间</div>{{ session.start_time.strftime('%Y-%m-%d %H:%M:%S') if session.start_time else '—' }}</div>
+      <div class="meta-item"><div class="key">结束时间</div>{{ session.end_time.strftime('%Y-%m-%d %H:%M:%S') if session.end_time else '进行中' }}</div>
+    </div>
+  </div>
+
+  <div class="summary-grid">
+    <div class="card"><div class="value total-color">{{ total }}</div><div class="label">测试项目总数</div></div>
+    <div class="card"><div class="value pass-color">{{ passed }}</div><div class="label">通过</div></div>
+    <div class="card"><div class="value fail-color">{{ failed }}</div><div class="label">失败</div></div>
+    <div class="card"><div class="value error-color">{{ errors }}</div><div class="label">错误</div></div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Skill 名称</th>
+        <th>测试项目</th>
+        <th>测量值</th>
+        <th>单位</th>
+        <th>规格下限</th>
+        <th>规格上限</th>
+        <th>状态</th>
+        <th>备注</th>
+        <th>时间</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in results %}
+      <tr>
+        <td>{{ loop.index }}</td>
+        <td>{{ r.skill_name }}</td>
+        <td>{{ r.measurement_name }}</td>
+        <td><strong>{{ "%.4g" | format(r.value) if r.value is not none else '—' }}</strong></td>
+        <td>{{ r.unit }}</td>
+        <td>{{ "%.4g" | format(r.spec_min) if r.spec_min is not none else '—' }}</td>
+        <td>{{ "%.4g" | format(r.spec_max) if r.spec_max is not none else '—' }}</td>
+        <td>
+          {% if r.status.value == 'PASS' %}<span class="badge badge-pass">PASS</span>
+          {% elif r.status.value == 'FAIL' %}<span class="badge badge-fail">FAIL</span>
+          {% elif r.status.value == 'ERROR' %}<span class="badge badge-error">ERROR</span>
+          {% else %}<span class="badge badge-skip">{{ r.status.value }}</span>{% endif %}
+        </td>
+        <td>{{ r.message or '—' }}</td>
+        <td>{{ r.timestamp.strftime('%H:%M:%S') if r.timestamp else '—' }}</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="10" style="text-align:center;color:#aaa;padding:24px">暂无测试结果</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <div class="footer">
+    <p>OptiAgent 光测智能体 &nbsp;|&nbsp; 本报告由系统自动生成，仅供工程参考</p>
+  </div>
+</body>
+</html>

@@ -1,0 +1,202 @@
+{
+  "examples": [
+    {
+      "input": "测一下Tx功率",
+      "intent": {
+        "action": "execute_skill",
+        "skill_or_suite": "tx_power_test",
+        "params": {},
+        "confidence": 0.95,
+        "type": "skill"
+      },
+      "explanation": "用户要求测量发射光功率，直接映射到tx_power_test技能"
+    },
+    {
+      "input": "读取模块DDM信息",
+      "intent": {
+        "action": "execute_skill",
+        "skill_or_suite": "ddm_read",
+        "params": {},
+        "confidence": 0.97,
+        "type": "skill"
+      },
+      "explanation": "用户要求读取DDM数字诊断信息，映射到ddm_read技能"
+    },
+    {
+      "input": "测高低温光性能",
+      "intent": {
+        "action": "execute_suite",
+        "skill_or_suite": "temp_optical",
+        "params": {"temps": [-5, 25, 85]},
+        "confidence": 0.90,
+        "type": "suite"
+      },
+      "explanation": "用户要求高低温光性能测试，映射到temp_optical测试套件"
+    },
+    {
+      "input": "帮我测TDECQ",
+      "intent": {
+        "action": "execute_skill",
+        "skill_or_suite": "tdecq_test",
+        "params": {},
+        "confidence": 0.96,
+        "type": "skill"
+      },
+      "explanation": "用户要求测量TDECQ，直接映射到tdecq_test技能"
+    },
+    {
+      "input": "查一下模块的基本信息",
+      "intent": {
+        "action": "execute_skill",
+        "skill_or_suite": "module_info_read",
+        "params": {},
+        "confidence": 0.92,
+        "type": "skill"
+      },
+      "explanation": "用户要求读取模块基本信息（厂商、型号等），映射到module_info_read技能"
+    },
+    {
+      "input": "做一下灵敏度测试",
+      "intent": {
+        "action": "execute_skill",
+        "skill_or_suite": "sensitivity_test",
+        "params": {},
+        "confidence": 0.94,
+        "type": "skill"
+      },
+      "explanation": "用户要求灵敏度测试，映射到sensitivity_test技能"
+    },
+    {
+      "input": "测一下消光比",
+      "intent": {
+        "action": "execute_skill",
+        "skill_or_suite": "extinction_ratio_test",
+        "params": {},
+        "confidence": 0.95,
+        "type": "skill"
+      },
+      "explanation": "消光比即ER（Extinction Ratio），映射到extinction_ratio_test技能"
+    },
+    {
+      "input": "拍个眼图看看",
+      "intent": {
+        "action": "execute_skill",
+        "skill_or_suite": "eye_diagram_test",
+        "params": {},
+        "confidence": 0.93,
+        "type": "skill"
+      },
+      "explanation": "用户要求测量眼图，映射到eye_diagram_test技能"
+    },
+    {
+      "input": "读一下寄存器0x50地址0x00",
+      "intent": {
+        "action": "execute_skill",
+        "skill_or_suite": "register_read",
+        "params": {"i2c_address": "0x50", "register": "0x00"},
+        "confidence": 0.91,
+        "type": "skill"
+      },
+      "explanation": "用户要求读取特定I2C寄存器，映射到register_read技能"
+    },
+    {
+      "input": "做全温度测试，包括光电参数",
+      "intent": {
+        "action": "execute_suite",
+        "skill_or_suite": "temp_full",
+        "params": {"temps": [-5, 25, 85]},
+        "confidence": 0.88,
+        "type": "suite"
+      },
+      "explanation": "用户要求全温度完整测试，映射到temp_full测试套件"
+    },
+    {
+      "input": "老化测试24小时",
+      "intent": {
+        "action": "execute_suite",
+        "skill_or_suite": "burn_in",
+        "params": {"duration_hours": 24},
+        "confidence": 0.92,
+        "type": "suite"
+      },
+      "explanation": "老化测试映射到burn_in测试套件"
+    },
+    {
+      "input": "测一下模块工作电流",
+      "intent": {
+        "action": "execute_skill",
+        "skill_or_suite": "current_test",
+        "params": {},
+        "confidence": 0.90,
+        "type": "skill"
+      },
+      "explanation": "工作电流测试映射到current_test技能"
+    },
+    {
+      "input": "查看Rx接收功率",
+      "intent": {
+        "action": "execute_skill",
+        "skill_or_suite": "rx_power_test",
+        "params": {},
+        "confidence": 0.96,
+        "type": "skill"
+      },
+      "explanation": "Rx接收功率映射到rx_power_test技能"
+    },
+    {
+      "input": "对SFP28-100G-SR做功率扫描",
+      "intent": {
+        "action": "execute_suite",
+        "skill_or_suite": "power_sweep",
+        "params": {"module_type": "SFP28-100G-SR"},
+        "confidence": 0.89,
+        "type": "suite"
+      },
+      "explanation": "功率扫描测试映射到power_sweep测试套件，并指定模块类型"
+    },
+    {
+      "input": "测25°C下的光功率和消光比",
+      "intent": {
+        "action": "execute_suite",
+        "skill_or_suite": "temp_optical",
+        "params": {"temps": [25]},
+        "confidence": 0.87,
+        "type": "suite"
+      },
+      "explanation": "指定温度下的光性能测试，映射到temp_optical套件，限定25°C"
+    },
+    {
+      "input": "现在有哪些测试工位可用",
+      "intent": {
+        "action": "query",
+        "skill_or_suite": null,
+        "params": {"query_type": "station_status"},
+        "confidence": 0.95,
+        "type": "query"
+      },
+      "explanation": "用户查询工位状态，映射到station状态查询"
+    },
+    {
+      "input": "帮我生成一个测试报告",
+      "intent": {
+        "action": "generate_report",
+        "skill_or_suite": null,
+        "params": {},
+        "confidence": 0.90,
+        "type": "query"
+      },
+      "explanation": "用户要求生成测试报告"
+    },
+    {
+      "input": "测供电电压",
+      "intent": {
+        "action": "execute_skill",
+        "skill_or_suite": "voltage_test",
+        "params": {},
+        "confidence": 0.93,
+        "type": "skill"
+      },
+      "explanation": "供电电压测试映射到voltage_test技能"
+    }
+  ]
+}

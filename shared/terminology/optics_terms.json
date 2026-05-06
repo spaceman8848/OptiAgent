@@ -1,0 +1,207 @@
+{
+  "terms": [
+    {
+      "term": "TDECQ",
+      "aliases": ["tdecq", "发射机色散眼图闭合代价"],
+      "full_name": "Transmitter and Dispersion Eye Closure Quaternary",
+      "description": "PAM4信号的发射机色散眼图闭合代价，衡量PAM4信号质量的关键指标，单位dB，越小越好",
+      "related_skills": ["tdecq_test", "eye_diagram_test"]
+    },
+    {
+      "term": "OMA",
+      "aliases": ["oma", "光调制幅度"],
+      "full_name": "Optical Modulation Amplitude",
+      "description": "光调制幅度，描述光信号的峰峰值功率差，单位mW或dBm",
+      "related_skills": ["oma_test", "eye_diagram_test"]
+    },
+    {
+      "term": "VECP",
+      "aliases": ["vecp", "垂直眼图闭合代价"],
+      "full_name": "Vertical Eye Closure Penalty",
+      "description": "垂直眼图闭合代价，衡量信号眼图质量，单位dB",
+      "related_skills": ["eye_diagram_test", "tdecq_test"]
+    },
+    {
+      "term": "ER",
+      "aliases": ["er", "消光比", "extinction_ratio"],
+      "full_name": "Extinction Ratio",
+      "description": "消光比，发射光功率P1与P0的比值，单位dB，反映激光调制深度",
+      "related_skills": ["extinction_ratio_test"]
+    },
+    {
+      "term": "Tx",
+      "aliases": ["tx", "发射", "发送", "transmit"],
+      "full_name": "Transmitter",
+      "description": "发射端，光模块的发光端",
+      "related_skills": ["tx_power_test", "extinction_ratio_test", "tdecq_test"]
+    },
+    {
+      "term": "Rx",
+      "aliases": ["rx", "接收", "receive"],
+      "full_name": "Receiver",
+      "description": "接收端，光模块的收光端",
+      "related_skills": ["rx_power_test", "sensitivity_test"]
+    },
+    {
+      "term": "DDM",
+      "aliases": ["ddm", "dom", "数字诊断", "数字诊断监控"],
+      "full_name": "Digital Diagnostic Monitoring",
+      "description": "数字诊断监控，光模块内置的实时监控功能，包括温度、电压、偏置电流、Tx/Rx光功率",
+      "related_skills": ["ddm_read", "module_info_read"]
+    },
+    {
+      "term": "MSA",
+      "aliases": ["msa", "多源协议"],
+      "full_name": "Multi-Source Agreement",
+      "description": "多源协议，光模块行业标准协议，定义接口、电气特性和管理规范",
+      "related_skills": ["module_info_read"]
+    },
+    {
+      "term": "SFP",
+      "aliases": ["sfp", "小封装可插拔"],
+      "full_name": "Small Form-factor Pluggable",
+      "description": "小封装可插拔光模块，支持1G/10G/25G/100G等速率",
+      "related_skills": ["module_info_read", "ddm_read"]
+    },
+    {
+      "term": "QSFP",
+      "aliases": ["qsfp", "四通道小封装可插拔"],
+      "full_name": "Quad Small Form-factor Pluggable",
+      "description": "四通道小封装可插拔光模块，支持40G/100G/400G等速率",
+      "related_skills": ["module_info_read", "ddm_read"]
+    },
+    {
+      "term": "OPM",
+      "aliases": ["opm", "光功率计"],
+      "full_name": "Optical Power Meter",
+      "description": "光功率计，测量光信号功率的仪器",
+      "related_skills": ["tx_power_test", "rx_power_test"]
+    },
+    {
+      "term": "DCA",
+      "aliases": ["dca", "数字通信分析仪"],
+      "full_name": "Digital Communication Analyzer",
+      "description": "数字通信分析仪，用于测量眼图、TDECQ等高速信号参数",
+      "related_skills": ["tdecq_test", "eye_diagram_test", "oma_test"]
+    },
+    {
+      "term": "BERT",
+      "aliases": ["bert", "误码率测试仪"],
+      "full_name": "Bit Error Rate Tester",
+      "description": "误码率测试仪，用于测量光链路的误码率和灵敏度",
+      "related_skills": ["sensitivity_test", "ber_test"]
+    },
+    {
+      "term": "BER",
+      "aliases": ["ber", "误码率"],
+      "full_name": "Bit Error Rate",
+      "description": "误码率，衡量数字传输质量的重要指标，通常要求优于1e-12",
+      "related_skills": ["sensitivity_test", "ber_test"]
+    },
+    {
+      "term": "SNR",
+      "aliases": ["snr", "信噪比"],
+      "full_name": "Signal-to-Noise Ratio",
+      "description": "信噪比，信号功率与噪声功率的比值",
+      "related_skills": ["tdecq_test", "eye_diagram_test"]
+    },
+    {
+      "term": "LOS",
+      "aliases": ["los", "信号丢失"],
+      "full_name": "Loss of Signal",
+      "description": "信号丢失告警，当接收光功率低于阈值时触发",
+      "related_skills": ["rx_power_test", "ddm_read"]
+    },
+    {
+      "term": "LOL",
+      "aliases": ["lol", "锁定丢失"],
+      "full_name": "Loss of Lock",
+      "description": "CDR锁定丢失告警",
+      "related_skills": ["ddm_read", "register_read"]
+    },
+    {
+      "term": "CDR",
+      "aliases": ["cdr", "时钟数据恢复"],
+      "full_name": "Clock and Data Recovery",
+      "description": "时钟和数据恢复电路，用于再生接收到的数字信号",
+      "related_skills": ["register_read", "register_write"]
+    },
+    {
+      "term": "FEC",
+      "aliases": ["fec", "前向纠错"],
+      "full_name": "Forward Error Correction",
+      "description": "前向纠错，通过添加冗余码字纠正传输错误，提高链路预算",
+      "related_skills": ["register_read"]
+    },
+    {
+      "term": "PAM4",
+      "aliases": ["pam4", "四电平脉冲幅度调制"],
+      "full_name": "4-level Pulse Amplitude Modulation",
+      "description": "四电平脉冲幅度调制，100G/400G/800G光模块常用调制方式",
+      "related_skills": ["tdecq_test", "eye_diagram_test"]
+    },
+    {
+      "term": "NRZ",
+      "aliases": ["nrz", "不归零码"],
+      "full_name": "Non-Return-to-Zero",
+      "description": "不归零编码，传统的二进制调制方式，用于25G及以下速率",
+      "related_skills": ["eye_diagram_test"]
+    },
+    {
+      "term": "VCSEL",
+      "aliases": ["vcsel", "垂直腔面发射激光器"],
+      "full_name": "Vertical-Cavity Surface-Emitting Laser",
+      "description": "垂直腔面发射激光器，常用于短距离多模光模块（850nm）",
+      "related_skills": ["tx_power_test", "module_info_read"]
+    },
+    {
+      "term": "EML",
+      "aliases": ["eml", "电吸收调制激光器"],
+      "full_name": "Electro-absorption Modulated Laser",
+      "description": "电吸收调制激光器，用于长距离单模光模块",
+      "related_skills": ["tx_power_test", "extinction_ratio_test"]
+    },
+    {
+      "term": "SOA",
+      "aliases": ["soa", "半导体光放大器"],
+      "full_name": "Semiconductor Optical Amplifier",
+      "description": "半导体光放大器，用于增强光信号功率",
+      "related_skills": ["tx_power_test"]
+    },
+    {
+      "term": "APD",
+      "aliases": ["apd", "雪崩光电二极管"],
+      "full_name": "Avalanche Photodiode",
+      "description": "雪崩光电二极管，高灵敏度光接收器件",
+      "related_skills": ["rx_power_test", "sensitivity_test"]
+    },
+    {
+      "term": "PIN",
+      "aliases": ["pin", "PIN光电二极管"],
+      "full_name": "PIN Photodiode",
+      "description": "PIN光电二极管，常用光接收器件",
+      "related_skills": ["rx_power_test"]
+    },
+    {
+      "term": "ROSA",
+      "aliases": ["rosa", "接收光学子组件"],
+      "full_name": "Receiver Optical Sub-Assembly",
+      "description": "接收光学子组件，包含光电探测器和跨阻放大器",
+      "related_skills": ["rx_power_test", "sensitivity_test"]
+    },
+    {
+      "term": "TOSA",
+      "aliases": ["tosa", "发射光学子组件"],
+      "full_name": "Transmitter Optical Sub-Assembly",
+      "description": "发射光学子组件，包含激光器和驱动电路",
+      "related_skills": ["tx_power_test", "extinction_ratio_test"]
+    },
+    {
+      "term": "BOSA",
+      "aliases": ["bosa", "双向光学子组件"],
+      "full_name": "Bidirectional Optical Sub-Assembly",
+      "description": "双向光学子组件，集成TOSA和ROSA，用于WDM等双向传输",
+      "related_skills": ["tx_power_test", "rx_power_test"]
+    }
+  ]
+}

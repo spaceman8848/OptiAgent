@@ -1,0 +1,48 @@
+station_id: STATION-PC-A
+hostname: STATION-PC-A
+location: Lab1-工位3
+server_url: http://localhost:8000
+port: 8001
+
+simulation_mode: true  # Use mock drivers when no real hardware
+
+instruments:
+  - type: DCA
+    model: Keysight_86100D
+    address: GPIB0::7::INSTR
+    capabilities:
+      - tdecq_test
+      - eye_diagram_test
+      - oma_test
+      - extinction_ratio_test
+
+  - type: OPM
+    model: Keysight_8163B
+    address: GPIB0::20::INSTR
+    capabilities:
+      - tx_power_test
+      - rx_power_test
+
+  - type: TEMP_CHAMBER
+    model: ESPEC_SH241
+    address: TCP::192.168.1.200::5025
+    capabilities:
+      - set_temperature
+      - wait_temperature_stable
+      - get_temperature
+
+  - type: BERT
+    model: Spirent_N11U
+    address: GPIB0::15::INSTR
+    capabilities:
+      - sensitivity_test
+      - ber_test
+
+module_interfaces:
+  - type: I2C
+    bus: 1
+    capabilities:
+      - module_info_read
+      - ddm_read
+      - register_read
+      - register_write

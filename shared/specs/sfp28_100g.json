@@ -1,0 +1,21 @@
+{
+  "module_type": "SFP28-100G-SR",
+  "standard": "IEEE 802.3cm / SFF-8402",
+  "speed_gbps": 100,
+  "form_factor": "SFP28",
+  "wavelength_nm": 850,
+  "fiber_type": "MMF",
+  "max_reach_m": 100,
+  "specs": [
+    {"test_item": "tx_power", "spec_min": -8.0, "spec_max": 3.0, "unit": "dBm", "condition": "25°C"},
+    {"test_item": "rx_power", "spec_min": -10.3, "spec_max": 3.0, "unit": "dBm", "condition": "25°C"},
+    {"test_item": "extinction_ratio", "spec_min": 3.0, "spec_max": null, "unit": "dB", "condition": "25°C"},
+    {"test_item": "oma", "spec_min": -6.5, "spec_max": null, "unit": "dBm", "condition": "25°C"},
+    {"test_item": "tdecq", "spec_min": null, "spec_max": 4.5, "unit": "dB", "condition": "25°C"},
+    {"test_item": "sensitivity", "spec_min": null, "spec_max": -10.3, "unit": "dBm", "condition": "BER=5e-5"},
+    {"test_item": "voltage_3v3", "spec_min": 3.135, "spec_max": 3.465, "unit": "V", "condition": "nominal"},
+    {"test_item": "tx_bias_current", "spec_min": 2.0, "spec_max": 15.0, "unit": "mA", "condition": "25°C"},
+    {"test_item": "power_consumption", "spec_min": null, "spec_max": 1.5, "unit": "W", "condition": "max"},
+    {"test_item": "operating_temp", "spec_min": -5.0, "spec_max": 85.0, "unit": "°C", "condition": "operating range"}
+  ]
+}

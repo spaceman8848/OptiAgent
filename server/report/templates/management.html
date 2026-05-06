@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>OptiAgent 管理层仪表盘</title>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #0d0d1a; color: #e0e0e0; min-height: 100vh; }
+    .header { background: linear-gradient(90deg, #1a1a2e, #16213e); padding: 18px 32px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #2a2a4a; }
+    .header h1 { font-size: 18px; font-weight: 700; color: #4ECDC4; letter-spacing: 1px; }
+    .header .subtitle { font-size: 12px; color: #888; margin-top: 2px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; padding: 24px 32px 0; }
+    .kpi-card { background: #1a1a2e; border: 1px solid #2a2a4a; border-radius: 10px; padding: 18px 22px; }
+    .kpi-card .value { font-size: 30px; font-weight: 700; }
+    .kpi-card .label { font-size: 12px; color: #888; margin-top: 4px; }
+    .kpi-green { color: #4ECDC4; }
+    .kpi-red { color: #FF6B6B; }
+    .kpi-yellow { color: #FFE66D; }
+    .kpi-blue { color: #74B9FF; }
+    .charts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 16px 32px; }
+    .chart-card { background: #1a1a2e; border: 1px solid #2a2a4a; border-radius: 10px; padding: 16px; }
+    .chart-card h3 { font-size: 13px; color: #aaa; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .chart-box { height: 260px; }
+    .table-section { padding: 0 32px 32px; }
+    .table-section h3 { font-size: 13px; color: #aaa; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+    table { width: 100%; border-collapse: collapse; background: #1a1a2e; border-radius: 10px; overflow: hidden; border: 1px solid #2a2a4a; }
+    th { background: #16213e; padding: 10px 14px; font-size: 12px; color: #4ECDC4; text-align: left; font-weight: 600; }
+    td { padding: 9px 14px; font-size: 12px; border-bottom: 1px solid #2a2a4a; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #1e2040; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 10px; font-weight: 700; }
+    .badge-pass { background: #1a4a2e; color: #4ECDC4; }
+    .badge-fail { background: #4a1a1a; color: #FF6B6B; }
+    .badge-active { background: #1a3a4a; color: #74B9FF; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div>
+      <h1>OptiAgent 管理层仪表盘</h1>
+      <div class="subtitle">光模块测试平台 — 实时数据概览</div>
+    </div>
+    <div style="font-size:12px;color:#888">更新时间: <span id="updateTime"></span></div>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="value kpi-blue" id="totalSessions">—</div>
+      <div class="label">测试会话总数</div>
+    </div>
+    <div class="kpi-card">
+      <div class="value kpi-blue" id="totalTests">—</div>
+      <div class="label">测试项目总数</div>
+    </div>
+    <div class="kpi-card">
+      <div class="value kpi-green" id="overallYield">—%</div>
+      <div class="label">综合良率</div>
+    </div>
+    <div class="kpi-card">
+      <div class="value kpi-yellow" id="activeSessions">—</div>
+      <div class="label">进行中会话</div>
+    </div>
+  </div>
+
+  <div class="charts-grid">
+    <div class="chart-card">
+      <h3>良率趋势</h3>
+      <div class="chart-box" id="yieldTrendChart"></div>
+    </div>
+    <div class="chart-card">
+      <h3>测试项目分布</h3>
+      <div class="chart-box" id="testDistChart"></div>
+    </div>
+  </div>
+
+  <div class="table-section">
+    <h3>最近测试会话</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>会话 ID</th>
+          <th>操作员</th>
+          <th>模块类型</th>
+          <th>工位</th>
+          <th>开始时间</th>
+          <th>测试项数</th>
+          <th>良率</th>
+          <th>状态</th>
+        </tr>
+      </thead>
+      <tbody id="sessionsTable">
+        <tr><td colspan="8" style="text-align:center;color:#555;padding:24px">正在加载数据...</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    document.getElementById('updateTime').textContent = new Date().toLocaleString('zh-CN');
+
+    const API_BASE = window.location.origin;
+
+    async function fetchDashboard() {
+      try {
+        const resp = await fetch(`${API_BASE}/api/reports/dashboard/summary`);
+        const data = await resp.json();
+        renderDashboard(data);
+      } catch (e) {
+        console.error('Failed to fetch dashboard data:', e);
+        renderDashboard(getMockData());
+      }
+    }
+
+    function getMockData() {
+      const dates = [];
+      const yields = [];
+      for (let i = 6; i >= 0; i--) {
+        const d = new Date(); d.setDate(d.getDate() - i);
+        dates.push(d.toISOString().slice(0, 10));
+        yields.push(Math.round(88 + Math.random() * 10));
+      }
+      return {
+        summary: { total_sessions: 128, total_tests: 1024, overall_yield: 94.5 },
+        yield_trend: { dates, yields },
+        sessions: []
+      };
+    }
+
+    function renderDashboard(data) {
+      const s = data.summary || {};
+      document.getElementById('totalSessions').textContent = s.total_sessions || 0;
+      document.getElementById('totalTests').textContent = s.total_tests || 0;
+      document.getElementById('overallYield').textContent = (s.overall_yield || 0).toFixed(1) + '%';
+      document.getElementById('activeSessions').textContent =
+        (data.sessions || []).filter(x => x.status === 'active').length;
+
+      // Yield trend chart
+      const ytChart = echarts.init(document.getElementById('yieldTrendChart'));
+      const yt = data.yield_trend || { dates: [], yields: [] };
+      ytChart.setOption({
+        backgroundColor: 'transparent',
+        tooltip: { trigger: 'axis' },
+        xAxis: { type: 'category', data: yt.dates, axisLabel: { color: '#888', fontSize: 10 }, axisLine: { lineStyle: { color: '#333' } } },
+        yAxis: { type: 'value', name: '%', min: 0, max: 100, axisLabel: { color: '#888', fontSize: 10 }, splitLine: { lineStyle: { color: '#222' } } },
+        series: [{ type: 'line', data: yt.yields, smooth: true, areaStyle: { color: { type: 'linear', x: 0, y: 0, x2: 0, y2: 1, colorStops: [{ offset: 0, color: 'rgba(78,205,196,0.3)' }, { offset: 1, color: 'rgba(78,205,196,0)' }] } }, lineStyle: { color: '#4ECDC4', width: 2 }, itemStyle: { color: '#4ECDC4' } }]
+      });
+
+      // Test distribution pie chart
+      const tdChart = echarts.init(document.getElementById('testDistChart'));
+      const sessions = data.sessions || [];
+      const distMap = {};
+      sessions.forEach(s => { if (s.module_type) distMap[s.module_type] = (distMap[s.module_type] || 0) + s.total; });
+      const distData = Object.entries(distMap).map(([name, value]) => ({ name, value }));
+      if (distData.length === 0) distData.push({ name: 'SFP28-100G', value: 45 }, { name: 'QSFP28-100G', value: 30 }, { name: 'QSFP-DD-400G', value: 15 }, { name: 'OSFP-800G', value: 10 });
+      tdChart.setOption({
+        backgroundColor: 'transparent',
+        tooltip: { trigger: 'item', formatter: '{b}: {c} ({d}%)' },
+        legend: { orient: 'vertical', right: '5%', top: 'center', textStyle: { color: '#888', fontSize: 10 } },
+        series: [{ type: 'pie', radius: ['40%', '70%'], center: ['40%', '50%'], data: distData, label: { show: false }, itemStyle: { borderRadius: 4 } }],
+        color: ['#4ECDC4', '#FFE66D', '#FF6B6B', '#74B9FF', '#A8E6CF']
+      });
+
+      // Sessions table
+      const tbody = document.getElementById('sessionsTable');
+      if (sessions.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;color:#555;padding:24px">暂无数据</td></tr>';
+      } else {
+        tbody.innerHTML = sessions.slice(-20).reverse().map(s => `
+          <tr>
+            <td style="font-family:monospace;font-size:11px">${s.session_id.slice(0, 12)}...</td>
+            <td>${s.user_id}</td>
+            <td>${s.module_type || '—'}</td>
+            <td>${s.station_id || '—'}</td>
+            <td>${s.start_time ? s.start_time.slice(0, 16).replace('T', ' ') : '—'}</td>
+            <td>${s.total}</td>
+            <td><span style="color:${s.yield_pct >= 90 ? '#4ECDC4' : s.yield_pct >= 70 ? '#FFE66D' : '#FF6B6B'}">${s.yield_pct}%</span></td>
+            <td><span class="badge badge-${s.status === 'active' ? 'active' : s.yield_pct === 100 ? 'pass' : 'fail'}">${s.status}</span></td>
+          </tr>
+        `).join('');
+      }
+    }
+
+    fetchDashboard();
+    setInterval(fetchDashboard, 30000);
+  </script>
+</body>
+</html>

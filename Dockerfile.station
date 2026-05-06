@@ -1,0 +1,13 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+COPY requirements.station.txt .
+RUN pip install --no-cache-dir -r requirements.station.txt
+
+COPY station/ ./station/
+COPY shared/ ./shared/
+
+EXPOSE 8001
+
+CMD ["uvicorn", "station.station_agent:app", "--host", "0.0.0.0", "--port", "8001"]

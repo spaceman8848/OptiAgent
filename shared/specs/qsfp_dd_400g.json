@@ -1,0 +1,24 @@
+{
+  "module_type": "QSFP-DD-400G-SR8",
+  "standard": "CMIS 4.0 / QSFP-DD MSA",
+  "speed_gbps": 400,
+  "form_factor": "QSFP-DD",
+  "lanes": 8,
+  "lane_speed_gbps": 50,
+  "modulation": "PAM4",
+  "wavelength_nm": 850,
+  "fiber_type": "MMF",
+  "max_reach_m": 100,
+  "specs": [
+    {"test_item": "tx_power_per_lane", "spec_min": -8.0, "spec_max": 0.0, "unit": "dBm", "condition": "25°C per lane PAM4"},
+    {"test_item": "rx_power_per_lane", "spec_min": -10.0, "spec_max": 0.0, "unit": "dBm", "condition": "25°C per lane"},
+    {"test_item": "extinction_ratio", "spec_min": 3.5, "spec_max": null, "unit": "dB", "condition": "outer OMA ratio"},
+    {"test_item": "oma_per_lane", "spec_min": -7.0, "spec_max": null, "unit": "dBm", "condition": "per lane"},
+    {"test_item": "tdecq", "spec_min": null, "spec_max": 4.5, "unit": "dB", "condition": "per lane PAM4"},
+    {"test_item": "sensitivity_per_lane", "spec_min": null, "spec_max": -10.0, "unit": "dBm", "condition": "BER=5e-5 with FEC"},
+    {"test_item": "voltage_3v3", "spec_min": 3.135, "spec_max": 3.465, "unit": "V", "condition": "nominal"},
+    {"test_item": "tx_bias_current_per_lane", "spec_min": 15.0, "spec_max": 90.0, "unit": "mA", "condition": "EML per lane"},
+    {"test_item": "power_consumption", "spec_min": null, "spec_max": 12.0, "unit": "W", "condition": "max"},
+    {"test_item": "operating_temp", "spec_min": -5.0, "spec_max": 85.0, "unit": "°C", "condition": "industrial"}
+  ]
+}

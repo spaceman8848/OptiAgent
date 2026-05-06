@@ -1,0 +1,24 @@
+{
+  "module_type": "QSFP28-100G-SR4",
+  "standard": "IEEE 802.3bm / SFF-8665",
+  "speed_gbps": 100,
+  "form_factor": "QSFP28",
+  "lanes": 4,
+  "lane_speed_gbps": 25,
+  "wavelength_nm": 850,
+  "fiber_type": "MMF",
+  "max_reach_m": 100,
+  "specs": [
+    {"test_item": "tx_power_per_lane", "spec_min": -8.4, "spec_max": 2.4, "unit": "dBm", "condition": "25°C per lane"},
+    {"test_item": "rx_power_per_lane", "spec_min": -9.5, "spec_max": 2.4, "unit": "dBm", "condition": "25°C per lane"},
+    {"test_item": "tx_power_total", "spec_min": -2.4, "spec_max": 8.4, "unit": "dBm", "condition": "25°C total 4 lanes"},
+    {"test_item": "extinction_ratio", "spec_min": 3.0, "spec_max": null, "unit": "dB", "condition": "per lane"},
+    {"test_item": "oma_per_lane", "spec_min": -6.5, "spec_max": null, "unit": "dBm", "condition": "per lane"},
+    {"test_item": "tdecq", "spec_min": null, "spec_max": 4.5, "unit": "dB", "condition": "per lane"},
+    {"test_item": "sensitivity_per_lane", "spec_min": null, "spec_max": -9.5, "unit": "dBm", "condition": "BER=5e-5"},
+    {"test_item": "voltage_3v3", "spec_min": 3.135, "spec_max": 3.465, "unit": "V", "condition": "nominal"},
+    {"test_item": "tx_bias_current_per_lane", "spec_min": 2.0, "spec_max": 15.0, "unit": "mA", "condition": "per lane"},
+    {"test_item": "power_consumption", "spec_min": null, "spec_max": 4.5, "unit": "W", "condition": "max"},
+    {"test_item": "operating_temp", "spec_min": 0.0, "spec_max": 70.0, "unit": "°C", "condition": "commercial"}
+  ]
+}
